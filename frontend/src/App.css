@@ -1,34 +1,46 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+.App {
+  min-height: 100vh;
+  background-color: #0B101A;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+.signal-buy {
+  color: #00FF94;
+  text-shadow: 0 0 20px rgba(0, 255, 148, 0.5);
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+.signal-sell {
+  color: #FF4D4D;
+  text-shadow: 0 0 20px rgba(255, 77, 77, 0.5);
 }
 
-.App-link {
-    color: #61dafb;
+.signal-wait {
+  color: #EAB308;
+  text-shadow: 0 0 20px rgba(234, 179, 8, 0.5);
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.indicator-panel {
+  border: 1px solid #1E293B;
+  background: #131823;
+  transition: border-color 100ms ease;
+}
+
+.indicator-panel:hover {
+  border-color: #1C2433;
+}
+
+.mono-data {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.control-room-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+@media (min-width: 768px) {
+  .control-room-grid {
+    gap: 1.5rem;
+  }
 }

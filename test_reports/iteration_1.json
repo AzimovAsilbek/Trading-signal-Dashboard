@@ -1,0 +1,25 @@
+{
+  "summary": "Smoke-tested Trading Signal app end-to-end. Backend (/api/market-data, /api/signal-history) returns real Twelve Data candles + RSI/MACD/EMA indicators and persists history in MongoDB. Frontend dashboard renders with dark theme, displays BUY/SELL/WAIT signal with confidence %, current price, indicators (RSI/MACD/EMA + Golden/Death Cross), recharts chart with Close Price + EMA50 + EMA200, signal history table, market & timeframe selectors, refresh + auto-refresh countdown. Switching market BTC/USD -> EUR/USD and timeframe 5m -> 15m both work and update data live. No 'addCandlestickSeries' error; chart renders cleanly via recharts. Zero console/page errors.",
+  "tested_scope": ["backend", "frontend", "integration"],
+  "passed": [
+    "GET /api/ returns 200 with status active",
+    "GET /api/market-data?symbol=BTC/USD&timeframe=5min returns real candles, signal=SELL, confidence 66.67%, current_price ~58569.99, RSI 21.2, MACD bearish crossover, EMA50<EMA200",
+    "GET /api/signal-history returns persisted signals with timestamps from MongoDB",
+    "Frontend loads at REACT_APP_BACKEND_URL with dark theme (#0B101A bg)",
+    "SELL signal shown in red (#FF4D4D) for BTC/USD; WAIT shown in amber for EUR/USD; colors match spec",
+    "Indicators panel shows RSI value + Oversold/Neutral state, MACD line/signal/histogram, EMA 50/200 with Death Cross label",
+    "Recharts price chart renders with Close Price, EMA 50, EMA 200 lines (4 SVG layers detected)",
+    "Signal History table populated with rows: Time, Market, Timeframe, Signal, Confidence, Price",
+    "Market selector switches to EUR/USD and reloads data (price $1.14, label 'Euro')",
+    "Timeframe selector switches to 15min and reloads data",
+    "Refresh button and Auto-refresh countdown (57s -> 53s) visible and functional",
+    "Last Update timestamp displayed and updates",
+    "No 'addCandlestickSeries is not a function' error - chart fully fixed via recharts",
+    "Zero browser console errors / page errors during interactions"
+  ],
+  "failed": [],
+  "action_items": [],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "retest_needed": false,
+  "full_testing_deferred": true
+}
