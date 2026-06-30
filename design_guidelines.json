@@ -1,0 +1,86 @@
+{
+  "theme": "dark",
+  "archetype": "Archetype 2: The Performance Pro (Trading Command Center Variant)",
+  "rationale": "Trading dashboards require high data density, extreme precision, and long-session visual comfort. A dark-first, 'Bloomberg Terminal' inspired approach ensures the signals pop without causing eye strain.",
+  "typography": {
+    "headings": {
+      "family": "Chivo, sans-serif",
+      "weights": ["400", "700", "900"],
+      "usage": "Use tight tracking (tracking-tight) for all large numbers and section headers. Never use Inter."
+    },
+    "body": {
+      "family": "IBM Plex Sans, sans-serif",
+      "weights": ["400", "500"]
+    },
+    "data_and_tickers": {
+      "family": "JetBrains Mono, monospace",
+      "weights": ["400", "600"],
+      "usage": "MANDATORY for all price tickers, percentages, signal logs, and tabular data. This ensures digits align vertically."
+    }
+  },
+  "colors": {
+    "background": {
+      "main": "#0B101A",
+      "surface": "#131823",
+      "surface_hover": "#1C2433"
+    },
+    "text": {
+      "primary": "#F8FAFC",
+      "secondary": "#94A3B8",
+      "muted": "#475569"
+    },
+    "border": {
+      "default": "#1E293B",
+      "focus": "#3B82F6"
+    },
+    "signals": {
+      "buy": {
+        "text": "#00FF94",
+        "bg": "rgba(0, 255, 148, 0.1)",
+        "border": "#00FF94"
+      },
+      "sell": {
+        "text": "#FF4D4D",
+        "bg": "rgba(255, 77, 77, 0.1)",
+        "border": "#FF4D4D"
+      },
+      "wait": {
+        "text": "#EAB308",
+        "bg": "rgba(234, 179, 8, 0.1)",
+        "border": "#EAB308"
+      }
+    }
+  },
+  "layout_and_spacing": {
+    "grid_strategy": "The 'Control Room' Grid",
+    "gaps": "gap-4 md:gap-6",
+    "density": "High. Utilize every pixel. h-full on children to stretch.",
+    "borders": "1px solid borders (border-slate-800) for structural separation. No soft shadows. Use sharp or max 4px border radius (rounded-sm).",
+    "surface_strategy": "Grid Borders: Expose the skeleton. Data cards should feel technical, not floaty."
+  },
+  "components": {
+    "cards": "Cardless aesthetic. Flat backgrounds (surface color) with sharp 1px borders. No soft shadows.",
+    "buttons": "Tactile minimalism. Solid borders. Active states should have higher contrast.",
+    "tables": "Dense. Use JetBrains Mono for data cells. Right-align numeric columns.",
+    "charts": "Suggest using lightweight-charts (TradingView) for professional candlestick charts, or recharts for technical indicators. Remove heavy grid lines, use subtle dotted lines.",
+    "signals_panel": "The 'North Star' of the dashboard. Massive, high-contrast font for the current signal. Color-coded based on BUY/SELL/WAIT."
+  },
+  "motion_and_interactions": {
+    "transitions": "Instant or very fast (100ms). Trading is about speed; slow animations feel laggy.",
+    "data_updates": "Flash background slightly (green/red) when a price ticks up/down."
+  },
+  "accessibility": {
+    "contrast": "Strict APCA contrast ratios. Ensure neon green/red text passes contrast against the dark background. Use text shadows if necessary over charts.",
+    "testing": "All interactive elements, signals, and price displays MUST have a data-testid attribute (e.g., data-testid='signal-buy', data-testid='price-btc-usd')."
+  },
+  "instructions_to_main_agent": [
+    "1. Initialize the app with Vite + React + Tailwind + JavaScript (or TypeScript).",
+    "2. Set the global background color to #0B101A.",
+    "3. Fetch 'Chivo', 'IBM Plex Sans', and 'JetBrains Mono' from Google Fonts and configure them in tailwind.config.js.",
+    "4. Use standard HTML/Tailwind for the layout grid. Follow the 'Control Room' dense layout.",
+    "5. For charts, implement candlestick charts. 'lightweight-charts' is highly recommended for trading visuals.",
+    "6. Ensure the Twelve Data API integration runs in the background and feeds live data.",
+    "7. Implement the MACD, RSI, EMA indicators accurately in the backend/frontend logic.",
+    "8. MANDATORY: Assign data-testid attributes to all major UI elements (dropdowns, signal texts, chart containers) for testing."
+  ]
+}
